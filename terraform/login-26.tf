@@ -259,7 +259,7 @@ resource "aws_vpc_security_group_egress_rule" "login-db-sg-outbound" {
 # Web Server Instance
 resource "aws_instance" "login-web-server" {
   ami           = "ami-0cd977c8141478382"
-  instance_type = "t2.micro"
+  instance_type = "t3.micro"
   key_name      = "test"
   subnet_id     = aws_subnet.login-web-sn.id
   vpc_security_group_ids = [aws_security_group.login-web-sg.id]
