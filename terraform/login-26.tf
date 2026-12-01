@@ -260,7 +260,7 @@ resource "aws_vpc_security_group_egress_rule" "login-db-sg-outbound" {
 resource "aws_instance" "login-web-server" {
   ami           = "ami-0cd977c8141478382"
   instance_type = "t2.micro"
-  key_name      = "2501"
+  key_name      = "test"
   subnet_id     = aws_subnet.login-web-sn.id
   vpc_security_group_ids = [aws_security_group.login-web-sg.id]
   user_data     = file("script.sh")
