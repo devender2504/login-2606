@@ -1,7 +1,7 @@
 #Variable
 
 #AWS Access Key
-variable aw_acess_key {
+variable aw_access_key {
     description = "Please Input AWS Access Key ID"
 }
 
