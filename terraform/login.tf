@@ -72,7 +72,7 @@ resource "aws_route_table" "Private_route" {
 
 #Private Subndet Assciation
 resource "aws_route_table_association" "private_rt_assoc" {
-    for_each = var.public_cidr_sub
+    for_each = var.private_cidr_sub
     subnet_id      = aws_subnet.login_prv_sub[each.key].id
     route_table_id = aws_route_table.Private_route.id
 }
@@ -108,7 +108,7 @@ resource "aws_network_acl" "public_nacl" {
 resource "aws_network_acl_association" "public_nacl_assoc" {
     for_each     = var.public_cidr_sub
     network_acl_id = aws_network_acl.public_nacl.id
-    subnet_id      = aws_subnet.login_pub_sub[each.key].id
+    subnet_id      = aws_subnet.login_pub_sub[each.Key].id
 }
 
 #Private NACL 
@@ -143,7 +143,7 @@ resource "aws_network_acl" "private_nacl" {
 resource "aws_network_acl_association" "private_nacl_assoc" {
      for_each       = var.private_cidr_sub
      network_acl_id = aws_network_acl.private_nacl.id
-     subnet_id      = aws_subnet.login_prv_sub[each.key].id
+     subnet_id      = aws_subnet.login_prv_sub[each.Key].id
 }
 
 #Frontend sg
