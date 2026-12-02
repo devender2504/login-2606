@@ -34,7 +34,7 @@ resource "aws_subnet" "login_prv_sub" {
 
 #Internet Gateway
 resource "aws_internet_gateway" "internet_gateway" {
-  vpc_id = aws_vpc.login_vpc
+  vpc_id = aws_vpc.login_vpc.id
 
   tags = {
     Name = "${var.vpc_name}-Internet Gateway"
@@ -79,7 +79,7 @@ resource "aws_route_table_association" "private_rt_assoc" {
 
 #Public NACL
 resource "aws_network_acl" "public_nacl" {
-  vpc_id = aws_vpc.login_vpc
+  vpc_id = aws_vpc.login_vpc.id
 
   egress {
     protocol   = "tcp"
@@ -112,7 +112,7 @@ resource "aws_network_acl_association" "public_nacl_assoc" {
 
 #Private NACL 
 resource "aws_network_acl" "private_nacl" {
-  vpc_id = aws_vpc.login_vpc
+  vpc_id = aws_vpc.login_vpc.id
 
   egress {
     protocol   = "tcp"
@@ -199,7 +199,7 @@ resource "aws_security_group" "DB_sg" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "db_sg_assoc" {
-    security_group_id = aws_security_group.db_sub_sg.id
+    security_group_id = aws_security_group.DB_sg.id
     count = length(var.login_db_inbound_ports)
     cidr_ipv4         = var.login_db_inbound_ports[count.index].cidr
     from_port         = var.login_db_inbound_ports[count.index].port
