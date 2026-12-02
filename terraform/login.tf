@@ -108,7 +108,7 @@ resource "aws_network_acl" "public_nacl" {
 resource "aws_network_acl_association" "public_nacl_assoc" {
     for_each     = var.public_cidr_sub
     network_acl_id = aws_network_acl.public_nacl.id
-    subnet_id      = aws_subnet.login_pub_sub[each.Key].id
+    subnet_id      = aws_subnet.login_pub_sub[each.key].id
 }
 
 #Private NACL 
@@ -143,7 +143,7 @@ resource "aws_network_acl" "private_nacl" {
 resource "aws_network_acl_association" "private_nacl_assoc" {
      for_each       = var.private_cidr_sub
      network_acl_id = aws_network_acl.private_nacl.id
-     subnet_id      = aws_subnet.login_prv_sub[each.Key].id
+     subnet_id      = aws_subnet.login_prv_sub[each.key].id
 }
 
 #Frontend sg
